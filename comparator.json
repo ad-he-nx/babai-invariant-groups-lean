@@ -1,0 +1,17 @@
+{
+  "challenge_module": "BabaiChallenge",
+  "solution_module": "BabaiSolution",
+  "theorem_names": [
+    "BabaiPalomar.exact_factorizations",
+    "BabaiPalomar.orbital_criterion",
+    "BabaiPalomar.normalized_criterion",
+    "BabaiPalomar.nonzero_coefficient",
+    "BabaiPalomar.defect_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

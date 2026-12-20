@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: A characterization of Babai invariant groups
+  description: >-
+    A finite group G is Babai invariant if isomorphic undirected Cayley
+    graphs on G have the same sets of irreducible complex character sums
+    in every positive degree. Connection sets need not generate G, and
+    repeated sums count once. Babai invariance is equivalent to a coefficient
+    test on two copies of G complementing a common core-free subgroup in
+    a finite group of order at most |G|!. The coefficients come from
+    differences of character sums on inverse-paired double cosets. An
+    equivalent test uses orbits on unordered vertex pairs and reduces to
+    one permutation fixing the identity. Failure has a witness in a single
+    nonzero coefficient. Equivalently, Babai invariance holds precisely
+    when the sum of squared coefficient norms vanishes.
+  authors: [Adam Henriksson]
+  responsible_maintainers: [Adam Henriksson]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.GR, math.CO, math.RT]
+  msc2020: ["20C15", "05C25", "20B25"]
+sources:
+  - title: A characterization of Babai invariant groups
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25377265"
+    location: "https://zenodo.org/records/25377265"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      v2, 18 December 2026. Section 7, Theorem 7.1, and the formal verification
+      note. The archive Babai.zip contains the paper and the original Lean development.
+  - title: An extension and group-equation criterion for Babai invariant groups
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25252058"
+    location: "https://zenodo.org/records/25252058"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "v1, 15 December 2026. The deposit BabaiGroups includes the exact factorization criterion in Theorem 7.1."
+  - title: Spectra of Cayley graphs
+    authors: [László Babai]
+    id: "doi:10.1016/0095-8956(79)90079-0"
+    location: "https://doi.org/10.1016/0095-8956(79)90079-0"
+    type: paper
+    relationship: background
+    note: "Problem 3.3 on character sums for Cayley digraphs."
+  - title: Character sums for Cayley graphs
+    authors: [A. Abdollahi, M. Zallaghi]
+    id: "doi:10.1080/00927872.2014.967398"
+    location: "https://doi.org/10.1080/00927872.2014.967398"
+    type: paper
+    relationship: background
+    note: "Counterexamples to universal invariance and Question 3.9 for undirected graphs."
+  - title: Non-Abelian finite groups whose character sums are invariant but are not Cayley isomorphism
+    authors: [A. Abdollahi, M. Zallaghi]
+    id: "doi:10.1142/S0219498819500130"
+    location: "https://arxiv.org/abs/1710.04446v1"
+    type: paper
+    relationship: background
+    note: "Definition 1.3 and Question 1.7 in the first arXiv version."
+related_formalizations:
+  - id: "https://zenodo.org/records/25377265"
+    relationship: adapts
+    note: >-
+      All seventeen proof library modules from the Lean directory of Babai.zip
+      were ported from Lean 4.19.0 to 4.35.0. The challenge, five comparison
+      declarations and dependency audit are specific to this repository.
+status:
+  scope: >-
+    Five equivalences for every finite group. The structural classification
+    results, the isomorphism-weighted integer in Section 6 and the separate
+    numerical certificates lie outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra]
+      framework: OpenAI
+      tool_setup: "The paper credits AI assistance with the research, programs and draft, with the main AI contributions to the proof from GPT-6.3 Astra."
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Lean and Mathlib port, construction of the standalone challenge, proof wrappers, local checks and submission documentation."
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    As described in the v2 formal verification note, the abstract criterion
+    ranges over all ordered pairs of complements and retains all nonprincipal
+    characters of the chosen degree. The bin of the subgroup contributes zero.
+    The permutation version imposes condition (7), omits conjugate copies
+    and collapses equal profiles. Repeated linear factors preserve vanishing
+    at every assignment of signs. Coefficients are complex. The squared-norm
+    sum belongs to the coefficient criterion of Section 7.
+review:
+  status: self-assessed
+  notes: >-
+    Compiled the proof library and both comparison modules with Lean 4.35.0.
+    Each of the five proved declarations uses only propext, Classical.choice
+    and Quot.sound. The challenge imports Mathlib alone.
+alignment:
+  namespace: BabaiPalomar
+  statements:
+    - {source: "v2, Theorem 7.1, all-complements form", lean: BabaiPalomar.exact_factorizations, module: BabaiSolution, status: proved}
+    - {source: "v2, Section 7, orbital form with condition (7)", lean: BabaiPalomar.orbital_criterion, module: BabaiSolution, status: proved}
+    - {source: "v2, Section 7 and Lean/Babai/Normalized.lean, one fixed labelling", lean: BabaiPalomar.normalized_criterion, module: BabaiSolution, status: proved}
+    - {source: "v2, Lean/Babai/Normalized.lean, witness to failure", lean: BabaiPalomar.nonzero_coefficient, module: BabaiSolution, status: proved}
+    - {source: "v2, Lean/Babai/Scalar.lean, coefficient norm criterion", lean: BabaiPalomar.defect_zero, module: BabaiSolution, status: proved}
